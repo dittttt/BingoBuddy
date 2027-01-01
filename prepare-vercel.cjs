@@ -1,0 +1,15 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const out = path.join(__dirname,'vercel-static')
+fs.mkdirSync(out,{recursive:true})
+const original = fs.readFileSync(path.join(__dirname,'Bingo.html'),'utf8')
+const html = original
+  .replace(/^const photo=\[.*\]$/m,'const photo=[6,19,34,47,65,12,24,42,58,72,3,28,0,52,68,15,16,38,56,61,9,22,31,49,74]')
+  .replace('Use #096','Sample')
+  .replace('Edit #096','Edit card')
+  .replace('// Only the dedicated private HTTPS host supports offline navigation.', '// Cache only the app shell on this origin.')
+if(html.includes('#096') || html.includes('5,18,36,52,70,7,20') || !html.includes('const photo=[6,19,34'))throw Error('Check example card before publishing')
+fs.writeFileSync(path.join(out,'index.html'),html)
+fs.copyFileSync(path.join(__dirname,'bingo-worker.js'),path.join(out,'bingo-worker.js'))
+
+fs.copyFileSync(path.join(__dirname,'layouts-v181.js'),path.join(out,'layouts-v181.js'))
